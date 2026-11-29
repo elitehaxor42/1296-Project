@@ -1,1 +1,5 @@
-// NEW // 
+
+
+document.addEventListener("DOMContentLoaded", {
+
+})
