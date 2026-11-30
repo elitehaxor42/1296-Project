@@ -5,10 +5,12 @@ const questionHead = document.getElementById("questionHead");
 const choice1 = document.getElementById("a1");
 const choice2 = document.getElementById("a2");
 const choice3 = document.getElementById("a3");
-
 const choices = [choice1, choice2, choice3];
+const scoreCard = document.getElementById("scoreCard");
 
 document.addEventListener("DOMContentLoaded",() => {
+
+    let score = 0;
 
      const questions = [
             {
@@ -36,7 +38,9 @@ document.addEventListener("DOMContentLoaded",() => {
         )
 
         if (answer.value === pickedQuestion.correctanswer) {
-            questionHead.innerText = "work";
+            questionHead.innerText = "CORRECT!"
+            score += 1;
+            scoreCard.innerText = "SCORE: " + score;
         }
 
     })
