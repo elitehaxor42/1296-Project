@@ -29,18 +29,47 @@ document.addEventListener("DOMContentLoaded",() => {
             }
         ]
 
+        let unusedQuestions = questions;
+
+        //initial question setup 
         let randomPick = Math.floor(Math.random() * questions.length)
-
-        const pickedQuestion = questions[randomPick]
-
-        //now show question in header
+        let pickedQuestion = questions[randomPick]
         questionHead.innerText = pickedQuestion.question;
-        //update labels and values of the buttons 
         for (i = 0; i < choices.length; i++) {
             choices[i].value = pickedQuestion.answers[i];
             choices[i].nextElementSibling.innerText = pickedQuestion.answers[i];
         }
 
+
+
+        function doNextQuestion() {
+            setTimeout(() => {
+                setNewAnswers();
+            }, 2000)
+        }
+
+        function setNewAnswers () {
+            //get rid of the current question from the list then pick from what remains
+            const usedQuestion = unusedQuestions.indexOf(pickedQuestion);
+            unusedQuestions.splice(usedQuestion, 1);
+            //pick new question
+            randomPick = Math.floor(Math.random() * unusedQuestions.length);
+            if (unusedQuestions) {
+                pickedQuestion = unusedQuestions[randomPick];
+            //probably go to next page here 
+            } else if (!unusedQuestions) {
+                questionHead.innerText = "EMPTY";
+            }
+
+            questionHead.innerText = pickedQuestion.question;
+            //update labels and answer values
+            for (i = 0; i < choices.length; i++) {
+            choices[i].value = pickedQuestion.answers[i];
+            choices[i].nextElementSibling.innerText = pickedQuestion.answers[i];
+            }
+        }
+
+        
 
     form.addEventListener("submit", (event) => { //i want event for preventdefault
         event.preventDefault();
@@ -54,10 +83,12 @@ document.addEventListener("DOMContentLoaded",() => {
             questionHead.innerText = "CORRECT!"
             score += 1;
             updateScore();
+            doNextQuestion();
         } else if (answer.value != pickedQuestion.correctanswer) {
             questionHead.innerText = "WRONG!";
             score -= 1;
-            updateScore()
+            updateScore();
+            doNextQuestion();
         }
 
     })
