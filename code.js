@@ -7,6 +7,7 @@ const choice2 = document.getElementById("a2");
 const choice3 = document.getElementById("a3");
 const choices = [choice1, choice2, choice3];
 const scoreCard = document.getElementById("scoreCard");
+const submitButton = document.getElementById("subButt");
 
 document.addEventListener("DOMContentLoaded",() => {
 
@@ -43,22 +44,28 @@ document.addEventListener("DOMContentLoaded",() => {
 
 
         function doNextQuestion() {
+            submitButton.disabled = true; //prevent spamclicking to cheese score
             setTimeout(() => {
                 setNewAnswers();
-            }, 2000)
+            }, 2500)
         }
 
         function setNewAnswers () {
+
+            submitButton.disabled = false;
+
             //get rid of the current question from the list then pick from what remains
             const usedQuestion = unusedQuestions.indexOf(pickedQuestion);
             unusedQuestions.splice(usedQuestion, 1);
             //pick new question
             randomPick = Math.floor(Math.random() * unusedQuestions.length);
-            if (unusedQuestions) {
+            if (unusedQuestions.length > 0) {
                 pickedQuestion = unusedQuestions[randomPick];
             //probably go to next page here 
-            } else if (!unusedQuestions) {
-                questionHead.innerText = "EMPTY";
+            } else if (unusedQuestions.length === 0) {
+                questionHead.innerText = "END OF GAME!";
+                pickedQuestion = null;
+                return; //stops from picking same remaining question over and over
             }
 
             questionHead.innerText = pickedQuestion.question;
