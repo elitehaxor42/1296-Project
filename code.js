@@ -8,33 +8,39 @@ const choice3 = document.getElementById("a3");
 const choices = [choice1, choice2, choice3];
 const scoreCard = document.getElementById("scoreCard");
 const submitButton = document.getElementById("subButt");
+const pic = document.getElementById("pic");
 
 document.addEventListener("DOMContentLoaded",() => {
 
-    let score = 0;
-    
-    function updateScore () {
-        scoreCard.innerText = "SCORE: " + score;
-    }
-
      const questions = [
             {
-               question: "what up yo",
-               answers: ["not much diddyblud", "dont pick me", "oh god"],
-               correctanswer: "not much diddyblud"
+               question: "Who was Sir Wilfred Grenfell?",
+               answers: ["A man of medicine", "An infamous lumberjack", "An ice fisherman"],
+               correctanswer: "A man of medicine",
+               picture: "sirwilfredgrenfell.jpg"
             },
             {
-               question: "are we chilling",
-               answers: ["mayhaps B", "prob not", "pick me pick me pick"],
-               correctanswer: "pick me pick me pick"
+               question: "Why did this American B-36 Peacemaker fly over Newfoundland before crashing?",
+               answers: ["a highly-classified radar device test", "demonstrating Russia could fly over N.L. to reach the U.S. undetected", "Got lost due to weather"],
+               correctanswer: "demonstrating Russia could fly over N.L. to reach the U.S. undetected",
+               picture: "peacemaker.jpg"
             }
         ]
 
         let unusedQuestions = questions;
 
+        let score = 0;
+        const totalQs = questions.length;
+
+        function updateScore () {
+            scoreCard.innerText = "SCORE: " + score + " / " + totalQs; 
+        }
+
+
         //initial question setup 
         let randomPick = Math.floor(Math.random() * questions.length)
         let pickedQuestion = questions[randomPick]
+        pic.src = pickedQuestion.picture;
         questionHead.innerText = pickedQuestion.question;
         for (i = 0; i < choices.length; i++) {
             choices[i].value = pickedQuestion.answers[i];
@@ -61,10 +67,15 @@ document.addEventListener("DOMContentLoaded",() => {
             randomPick = Math.floor(Math.random() * unusedQuestions.length);
             if (unusedQuestions.length > 0) {
                 pickedQuestion = unusedQuestions[randomPick];
+
             //probably go to next page here 
             } else if (unusedQuestions.length === 0) {
                 questionHead.innerText = "END OF GAME!";
+                pic.src = "awesomeEnd.gif"
                 pickedQuestion = null;
+                choice1.nextElementSibling.innerText = null;
+                choice2.nextElementSibling.innerText = null;
+                choice3.nextElementSibling.innerText = null;
                 //turn off form when done 
                 form.querySelectorAll("input").forEach(input => {
                     input.disabled = true;
@@ -72,7 +83,10 @@ document.addEventListener("DOMContentLoaded",() => {
                 return; //stops from picking same remaining question over and over
             }
 
+
+            //set question header and update img 
             questionHead.innerText = pickedQuestion.question;
+            pic.src = pickedQuestion.picture;
             //update labels and answer values
             if (pickedQuestion) {
                 for (i = 0; i < choices.length; i++) {
@@ -99,8 +113,6 @@ document.addEventListener("DOMContentLoaded",() => {
             doNextQuestion();
         } else if (answer.value != pickedQuestion.correctanswer) {
             questionHead.innerText = "WRONG!";
-            score -= 1;
-            updateScore();
             doNextQuestion();
         }
 
