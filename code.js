@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded",() => {
 
         function doNextQuestion() {
             submitButton.disabled = true; //prevent spamclicking to cheese score
-            setTimeout(() => {
+            setTimeout(() => { //this lets you have time to read CORRECT or WRONG
                 setNewAnswers();
             }, 2500)
         }
@@ -65,14 +65,20 @@ document.addEventListener("DOMContentLoaded",() => {
             } else if (unusedQuestions.length === 0) {
                 questionHead.innerText = "END OF GAME!";
                 pickedQuestion = null;
+                //turn off form when done 
+                form.querySelectorAll("input").forEach(input => {
+                    input.disabled = true;
+                })
                 return; //stops from picking same remaining question over and over
             }
 
             questionHead.innerText = pickedQuestion.question;
             //update labels and answer values
-            for (i = 0; i < choices.length; i++) {
-            choices[i].value = pickedQuestion.answers[i];
-            choices[i].nextElementSibling.innerText = pickedQuestion.answers[i];
+            if (pickedQuestion) {
+                for (i = 0; i < choices.length; i++) {
+                    choices[i].value = pickedQuestion.answers[i];
+                    choices[i].nextElementSibling.innerText = pickedQuestion.answers[i];
+                }
             }
         }
 
