@@ -9,6 +9,9 @@ const choices = [choice1, choice2, choice3];
 const scoreCard = document.getElementById("scoreCard");
 const submitButton = document.getElementById("subButt");
 const pic = document.getElementById("pic");
+const playAgain = document.getElementById("playAgainButt");
+
+
 
 document.addEventListener("DOMContentLoaded",() => {
 
@@ -27,17 +30,15 @@ document.addEventListener("DOMContentLoaded",() => {
             }
         ]
 
+
+        //VVVVVV INIT VVVVV
         let unusedQuestions = questions;
-
         let score = 0;
+        //init scorecard
         const totalQs = questions.length;
-
-        function updateScore () {
-            scoreCard.innerText = "SCORE: " + score + " / " + totalQs; 
-        }
-
-
-        //initial question setup 
+        scoreCard.innerText = "SCORE: " + score + " / " + totalQs;
+        
+         //initial question setup 
         let randomPick = Math.floor(Math.random() * questions.length)
         let pickedQuestion = questions[randomPick]
         pic.src = pickedQuestion.picture;
@@ -46,7 +47,15 @@ document.addEventListener("DOMContentLoaded",() => {
             choices[i].value = pickedQuestion.answers[i];
             choices[i].nextElementSibling.innerText = pickedQuestion.answers[i];
         }
+        //hide playagain
+        playAgain.style.display = "none";
 
+
+        // ^^^ INIT ^^^^^^
+
+        function updateScore () {
+            scoreCard.innerText = "SCORE: " + score + " / " + totalQs; 
+        }
 
 
         function doNextQuestion() {
@@ -73,13 +82,14 @@ document.addEventListener("DOMContentLoaded",() => {
                 questionHead.innerText = "END OF GAME!";
                 pic.src = "awesomeEnd.gif"
                 pickedQuestion = null;
-                choice1.nextElementSibling.innerText = null;
-                choice2.nextElementSibling.innerText = null;
-                choice3.nextElementSibling.innerText = null;
-                //turn off form when done 
+
+                //turn off form when done
+                form.style.display = "none"; 
                 form.querySelectorAll("input").forEach(input => {
                     input.disabled = true;
                 })
+                //put back on the play again button
+                playAgain.style.display = "block";
                 return; //stops from picking same remaining question over and over
             }
 
@@ -113,6 +123,7 @@ document.addEventListener("DOMContentLoaded",() => {
             doNextQuestion();
         } else if (answer.value != pickedQuestion.correctanswer) {
             questionHead.innerText = "WRONG!";
+            updateScore(); 
             doNextQuestion();
         }
 

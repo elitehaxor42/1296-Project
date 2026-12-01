@@ -24,3 +24,14 @@ form {
     font-size: larger;
 }
 
+#subButt {
+    padding: 20px 20px;
+    font-size: large;
+}
+
+
+button {
+    padding: 30px 35px;
+    font-size: x-large;
+    margin: 0 auto;
+}
