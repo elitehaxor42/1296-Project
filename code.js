@@ -10,7 +10,17 @@ const scoreCard = document.getElementById("scoreCard");
 const submitButton = document.getElementById("subButt");
 const pic = document.getElementById("pic");
 const playAgain = document.getElementById("playAgainButt");
-const customQuestion = document.getElementById("customQuestion");
+
+const customQuestion = document.getElementById("customQuestion"); //this is the custom form
+const customQEntry = document.getElementById("customQEntry");
+const possibleAnswer1 = document.getElementById("pAnswer1");
+const possibleAnswer2 = document.getElementById("pAnswer2");
+const possibleAnswer3 = document.getElementById("pAnswer3");
+const customRealAnswer = document.getElementById("realAnswer");
+const customSubButton = document.getElementById("cusSubmit");
+
+
+
 
 
 document.addEventListener("DOMContentLoaded",() => {
@@ -128,14 +138,13 @@ document.addEventListener("DOMContentLoaded",() => {
         }
         //hide playagain
         playAgain.style.display = "none";
-
+       
 
         //the instructions actually say to display the score at the end so im hiding the scorecard at init
         scoreCard.style.display = 'none';
 
         // ^^^ INIT ^^^^^^
         
-
 
 
         function updateScore () {
