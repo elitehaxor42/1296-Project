@@ -29,6 +29,14 @@ form {
     font-size: large;
 }
 
+#scoreCard {
+    font-size:x-large;
+}
+
+#customQPrompt {
+    color:#474794;
+    font-size: x-large;
+}
 
 button {
     padding: 30px 35px;

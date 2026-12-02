@@ -10,7 +10,7 @@ const scoreCard = document.getElementById("scoreCard");
 const submitButton = document.getElementById("subButt");
 const pic = document.getElementById("pic");
 const playAgain = document.getElementById("playAgainButt");
-
+const customQuestion = document.getElementById("customQuestion");
 
 
 document.addEventListener("DOMContentLoaded",() => {
@@ -20,19 +20,98 @@ document.addEventListener("DOMContentLoaded",() => {
                question: "Who was Sir Wilfred Grenfell?",
                answers: ["A man of medicine", "An infamous lumberjack", "An ice fisherman"],
                correctanswer: "A man of medicine",
-               picture: "sirwilfredgrenfell.jpg"
+               picture: "pictures/sirwilfredgrenfell.jpg"
             },
             {
                question: "Why did this American B-36 Peacemaker fly over Newfoundland before crashing?",
                answers: ["a highly-classified radar device test", "demonstrating Russia could fly over N.L. to reach the U.S. undetected", "Got lost due to weather"],
                correctanswer: "demonstrating Russia could fly over N.L. to reach the U.S. undetected",
-               picture: "peacemaker.jpg"
+               picture: "pictures/peacemaker.jpg"
+            },
+            {
+                question: "Who discovered Newfoundland (for the Europeans)?",
+                answers: ["John Cabot", "Christopher Columbus", "Donald Dunphy"],
+                correctanswer: "John Cabot",
+                picture: "pictures/cabottower.jpg"
+            },
+            {
+                question: "During World War 2, German U-boats sunk shipping vessels docked at which N.L. island?",
+                answers: ["Bell Island", "Random Island", "Fogo Island"],
+                correctanswer: "Bell Island",
+                picture: "pictures/uboat.jpg"
+            },
+            {
+                question: "Which Newfoundland tradition involves guessing the identities of masked people?",
+                answers: ["Jimmying", "Mummering", "Waltzing"],
+                correctanswer: "Mummering",
+                picture: "pictures/mummering.jpg"
+            },
+            {
+                question: "What was the primary industry of Newfoundland prior to the 1990s?",
+                answers: ["Gold mining", "Oil drilling", "Fishing"],
+                correctanswer: "Fishing",
+                picture: "pictures/oldStJohns.jpg",
+            },
+            {
+                question: "Why did a vast amount of St. John's burn down in 1892?",
+                answers: ["Lightning strike", "Housefire", "Dropped tobacco pipe"],
+                correctanswer: "Dropped tobacco pipe",
+                picture: "pictures/oldstjohns.jpg"
+            },
+            {
+                question: "How did the government attempt to quell the 1932 riot at the Colonial Building?",
+                answers: ["Police violence", "playing 'an Ode to Newfoundland'", "Offering payment to return home"],
+                correctanswer: "playing 'an Ode to Newfoundland'",
+                picture: "pictures/colonialbuilding.jpg"
+            },
+            {
+                question: "Where does the government of Newfoundland hold office?",
+                answers: ["Colonial Building", "Confederation Building", "M.U.N."],
+                correctanswer: "Confederation Building",
+                picture: "pictures/govPic.jpg"
+            },
+            {
+                question: "Where do Newfoundlanders originate from historically?",
+                answers: ["Ireland", "France", "Norway"],
+                correctanswer: "Ireland",
+                picture: "pictures/oldNLers.jpg"
+            },
+            {
+                question: "In what year did Newfoundland join Canada?",
+                answers: ["1914", "1892", "1949"],
+                correctanswer: "1949",
+                picture: "pictures/tricolor.jpg"
+            },
+            {
+                question: "What type of fish throws itself on the rocks of the beaches of Newfoundland?",
+                answers: ["Capelin", "Cod", "Salmon"],
+                correctanswer: "Capelin",
+                picture: "pictures/capelin.jpg"
+            },
+            {
+                question: "What is the name of a very popular traditional song in Newfoundland?",
+                answers: ["Rocks of Cape Spear", "Brenda", "Grey Foggy Day"],
+                correctanswer: "Grey Foggy Day",
+                picture: "pictures/dunphy.jpg"
+            },
+            {
+                question: "Newfoundland is known in Canada as...?",
+                answers: ["The fishery", "The rock", "The eastern spear"],
+                correctanswer: "The rock",
+                picture: "pictures/shore.jpg"
+            },
+            {
+                question: "Traditionally, to be initiated as a 'Newfoundlander', one must...?",
+                answers: ["Jump into Water Street harbor", "Eat a teaspoon of seasalt", "Kiss a codfish"],
+                correctanswer: "Kiss a codfish",
+                picture:"pictures/screech.jpg"
             }
+
         ]
 
 
         //VVVVVV INIT VVVVV
-        let unusedQuestions = questions;
+        const unusedQuestions = questions;
         let score = 0;
         //init scorecard
         const totalQs = questions.length;
@@ -51,7 +130,13 @@ document.addEventListener("DOMContentLoaded",() => {
         playAgain.style.display = "none";
 
 
+        //the instructions actually say to display the score at the end so im hiding the scorecard at init
+        scoreCard.style.display = 'none';
+
         // ^^^ INIT ^^^^^^
+        
+
+
 
         function updateScore () {
             scoreCard.innerText = "SCORE: " + score + " / " + totalQs; 
@@ -77,10 +162,10 @@ document.addEventListener("DOMContentLoaded",() => {
             if (unusedQuestions.length > 0) {
                 pickedQuestion = unusedQuestions[randomPick];
 
-            //probably go to next page here 
+            // VVVVV END OF GAME VVVVV
             } else if (unusedQuestions.length === 0) {
                 questionHead.innerText = "END OF GAME!";
-                pic.src = "awesomeEnd.gif"
+                pic.src = "pictures/awesomeEnd.gif"
                 pickedQuestion = null;
 
                 //turn off form when done
@@ -88,8 +173,9 @@ document.addEventListener("DOMContentLoaded",() => {
                 form.querySelectorAll("input").forEach(input => {
                     input.disabled = true;
                 })
-                //put back on the play again button
+                //put back on the play again button and display score
                 playAgain.style.display = "block";
+                scoreCard.style.display = "block";
                 return; //stops from picking same remaining question over and over
             }
 
@@ -126,7 +212,10 @@ document.addEventListener("DOMContentLoaded",() => {
             updateScore(); 
             doNextQuestion();
         }
+    })
 
+    playAgain.addEventListener("click", () => {
+        location.reload();       
     })
 
 })
