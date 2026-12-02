@@ -33,6 +33,11 @@ form {
     font-size:x-large;
 }
 
+#cusSubmit {
+    padding: 7px 7px;
+    font-size: medium;
+}
+
 #customQPrompt {
     color:#474794;
     font-size: x-large;
