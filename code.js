@@ -18,7 +18,7 @@ const possibleAnswer2 = document.getElementById("pAnswer2");
 const possibleAnswer3 = document.getElementById("pAnswer3");
 const customRealAnswer = document.getElementById("realAnswer");
 const customSubButton = document.getElementById("cusSubmit");
-
+const custQHead = document.getElementById("enterCusQHead");
 
 
 
@@ -138,13 +138,24 @@ document.addEventListener("DOMContentLoaded",() => {
         }
         //hide playagain
         playAgain.style.display = "none";
-       
+        
+        //put back on customQ submit button 
+        customSubButton.disabled = false;
 
         //the instructions actually say to display the score at the end so im hiding the scorecard at init
         scoreCard.style.display = 'none';
 
         // ^^^ INIT ^^^^^^
         
+        function customQSubmit () {
+            let cusQ = {
+                question: customQEntry.value,
+                answers: [possibleAnswer1.value, possibleAnswer2.value, possibleAnswer3.value],
+                correctanswer: customRealAnswer.value,
+                picture: "pictures/guestquest.jpg"
+            }
+            localStorage.setItem("customQuestion", JSON.stringify(cusQ));
+        }
 
 
         function updateScore () {
@@ -221,6 +232,14 @@ document.addEventListener("DOMContentLoaded",() => {
             updateScore(); 
             doNextQuestion();
         }
+    })
+
+    customSubButton.addEventListener("click", () => {
+        
+        if (customQEntry.value != "" && possibleAnswer1.value != "" && possibleAnswer2.value != "" && possibleAnswer3.value != "" && customRealAnswer.value != "") {
+            custQHead.innerText = "Submitted!";
+            customSubButton.disabled = true;
+        } 
     })
 
     playAgain.addEventListener("click", () => {
