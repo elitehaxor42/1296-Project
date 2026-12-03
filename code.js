@@ -265,7 +265,6 @@ document.addEventListener("DOMContentLoaded",() => {
             custQHead.innerText = "Submitted!";
             setTimeout(() => {
                 custQHead.innerText = "Enter your own question!";
-
             }, 2500)
 
             //save for replay
