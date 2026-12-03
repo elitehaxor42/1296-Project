@@ -138,6 +138,7 @@ document.addEventListener("DOMContentLoaded",() => {
             questions.push(cusQ);
         }
 
+        //make list of questions not yet used 
         const unusedQuestions = questions;
         let score = 0;
         //init scorecard
@@ -262,7 +263,10 @@ document.addEventListener("DOMContentLoaded",() => {
         //the below conditional has to be added because for some reason this eventlistener overrides the required tag?
         if (customQEntry.value != "" && possibleAnswer1.value != "" && possibleAnswer2.value != "" && possibleAnswer3.value != "" && customRealAnswer.value != "") {
             custQHead.innerText = "Submitted!";
-            customSubButton.disabled = true;
+            setTimeout(() => {
+                custQHead.innerText = "Enter your own question!";
+
+            }, 2500)
 
             //save for replay
             customQSubmit();
