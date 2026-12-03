@@ -121,10 +121,21 @@ document.addEventListener("DOMContentLoaded",() => {
 
 
         //VVVVVV INIT VVVVV
-        //get the custom question before setting up the quiz
-        let item = localStorage.getItem("customQuestion");
+        //get the custom question before setting up the quiz (fixes score problem)
+        let item = localStorage.getItem("customQuestions");
+
+        //make array of the custom questions then put them in the questions list (so can have multiple custom questions)
+        let customQuestions = [];
         if (item) {
-            questions.push(JSON.parse(item));
+            customQuestions = JSON.parse(item);
+        } else {
+            item = localStorage.getItem("customQuestion");
+            if (item) {
+                customQuestions.push(JSON.parse(item));
+            }
+        }
+        for (const cusQ of customQuestions) {
+            questions.push(cusQ);
         }
 
         const unusedQuestions = questions;
@@ -165,7 +176,8 @@ document.addEventListener("DOMContentLoaded",() => {
                 correctanswer: customRealAnswer.value,
                 picture: "pictures/guestquest.jpg"
             }
-            localStorage.setItem("customQuestion", JSON.stringify(cusQ));
+            customQuestions.push(cusQ);
+            localStorage.setItem("customQuestions", JSON.stringify(customQuestions));
         }
 
         function updateScore () {
@@ -247,7 +259,7 @@ document.addEventListener("DOMContentLoaded",() => {
     })
 
     customSubButton.addEventListener("click", () => {
-        
+        //the below conditional has to be added because for some reason this eventlistener overrides the required tag?
         if (customQEntry.value != "" && possibleAnswer1.value != "" && possibleAnswer2.value != "" && possibleAnswer3.value != "" && customRealAnswer.value != "") {
             custQHead.innerText = "Submitted!";
             customSubButton.disabled = true;
