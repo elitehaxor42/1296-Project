@@ -121,6 +121,12 @@ document.addEventListener("DOMContentLoaded",() => {
 
 
         //VVVVVV INIT VVVVV
+        //get the custom question before setting up the quiz
+        let item = localStorage.getItem("customQuestion");
+        if (item) {
+            questions.push(JSON.parse(item));
+        }
+
         const unusedQuestions = questions;
         let score = 0;
         //init scorecard
@@ -138,6 +144,9 @@ document.addEventListener("DOMContentLoaded",() => {
         }
         //hide playagain
         playAgain.style.display = "none";
+
+        // hide custom question entry til end
+        customQuestion.style.display = "none";
         
         //put back on customQ submit button 
         customSubButton.disabled = false;
@@ -157,14 +166,6 @@ document.addEventListener("DOMContentLoaded",() => {
                 picture: "pictures/guestquest.jpg"
             }
             localStorage.setItem("customQuestion", JSON.stringify(cusQ));
-        }
-
-        function customQAdd () {
-            let item = localStorage.getItem("customQuestion");
-            if (item) {
-                questions.push(JSON.parse(item));
-            }
-            
         }
 
         function updateScore () {
@@ -205,6 +206,8 @@ document.addEventListener("DOMContentLoaded",() => {
                 //put back on the play again button and display score
                 playAgain.style.display = "block";
                 scoreCard.style.display = "block";
+                //turn on custom question entry
+                customQuestion.style.display = "block";
                 return; //stops from picking same remaining question over and over
             }
 
@@ -249,9 +252,8 @@ document.addEventListener("DOMContentLoaded",() => {
             custQHead.innerText = "Submitted!";
             customSubButton.disabled = true;
 
-            //upload to localStorage then add to questions array
+            //save for replay
             customQSubmit();
-            customQAdd();
             // clear form
             customQEntry.value = "";
             possibleAnswer1.value = "";
