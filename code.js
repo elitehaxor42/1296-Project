@@ -145,6 +145,8 @@ document.addEventListener("DOMContentLoaded",() => {
         //the instructions actually say to display the score at the end so im hiding the scorecard at init
         scoreCard.style.display = 'none';
 
+
+
         // ^^^ INIT ^^^^^^
         
         function customQSubmit () {
@@ -157,6 +159,13 @@ document.addEventListener("DOMContentLoaded",() => {
             localStorage.setItem("customQuestion", JSON.stringify(cusQ));
         }
 
+        function customQAdd () {
+            let item = localStorage.getItem("customQuestion");
+            if (item) {
+                questions.push(JSON.parse(item));
+            }
+            
+        }
 
         function updateScore () {
             scoreCard.innerText = "SCORE: " + score + " / " + totalQs; 
@@ -239,6 +248,16 @@ document.addEventListener("DOMContentLoaded",() => {
         if (customQEntry.value != "" && possibleAnswer1.value != "" && possibleAnswer2.value != "" && possibleAnswer3.value != "" && customRealAnswer.value != "") {
             custQHead.innerText = "Submitted!";
             customSubButton.disabled = true;
+
+            //upload to localStorage then add to questions array
+            customQSubmit();
+            customQAdd();
+            // clear form
+            customQEntry.value = "";
+            possibleAnswer1.value = "";
+            possibleAnswer2.value = "";
+            possibleAnswer3.value = "";
+            customRealAnswer.value = "";
         } 
     })
 
