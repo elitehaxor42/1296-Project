@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded",() => {
         }
 
         function setNewAnswers () {
-
+            //redundant i think now(?)
             submitButton.disabled = false;
 
             //get rid of the current question from the list then pick from what remains
@@ -248,7 +248,7 @@ document.addEventListener("DOMContentLoaded",() => {
         )
 
         if (answer.value === pickedQuestion.correctanswer) {
-            questionHead.innerText = "CORRECT!"
+            questionHead.innerText = "CORRECT! +1 SCORE"
             score += 1;
             updateScore();
             doNextQuestion();
@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded",() => {
 
             //save for replay
             customQSubmit();
-            // clear form
+            // clear form for next input
             customQEntry.value = "";
             possibleAnswer1.value = "";
             possibleAnswer2.value = "";

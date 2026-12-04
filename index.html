@@ -11,43 +11,45 @@
             <span>NL Trivia WebZone</span>
             <img id="bannerflag" src="pictures/nlflagbanner.jpg" alt="Newfoundland and Labrador flag">
         </h1>
-        <img src="cabottower dreamstime.com" id="pic">
-        <h2 id="questionHead">Question goes Here?</h2>
-        <h3 id="scoreCard">SCORE: 0 </h3>
-        <form id="gameForm">
-        <input type="radio" id="a1" name="questForm" value="placeholder1">
-        <label for="a1">Answer 1</label><br>
-        <input type="radio" id="a2" name="questForm" value="placeholder2">
-        <label for="a2">Answer 2</label><br>
-        <input type="radio" id="a3" name="questForm" value="placeholder3">
-        <label for="a3">Answer 3</label><br>
-        <div></div>
-        <br> <!-- this is a spacer and div above is too -->
-        <input type="submit" value="Submit!" id="subButt">
-        </form>
+        <main class="game-card">
+            <img src="cabottower dreamstime.com" id="pic">
+            <h2 id="questionHead">Question goes Here?</h2>
+            <h3 id="scoreCard">SCORE: 0 </h3>
+            <form id="gameForm">
+            <input type="radio" id="a1" name="questForm" value="placeholder1">
+            <label for="a1">Answer 1</label><br>
+            <input type="radio" id="a2" name="questForm" value="placeholder2">
+            <label for="a2">Answer 2</label><br>
+            <input type="radio" id="a3" name="questForm" value="placeholder3">
+            <label for="a3">Answer 3</label><br>
+            <div></div>
+            <br> <!-- this is a spacer and div above is too -->
+            <input type="submit" value="Submit!" id="subButt">
+            </form>
 
-        <button id="playAgainButt">Play Again?</button>
+            <button id="playAgainButt">Play Again?</button>
 
-        <form id="customQuestion">
-            <h3 id="customQPrompt">Think you can do better?</h3>
-            <h3 id="enterCusQHead">Enter your own question!</h3>
-            <label for="customQEntry">Question: </label>
-            <input type="text" id="customQEntry" name="cusQF" placeholder="Enter question here" required>
-            <br>
-            <label for="pAnswer1">Possible answer 1: </label>
-            <input type="text" id="pAnswer1" name="cusQF" placeholder="Possible answer here" required>
-            <br>
-            <label for="pAnswer2">Possible answer 2: </label>
-            <input type="text" id="pAnswer2" name="cusQF" placeholder="Possible answer here" required>
-            <br>
-            <label for="pAnswer3">Possible answer 3: </label>
-            <input type="text" id="pAnswer3" name="cusQF" placeholder="Possible answer here" required>
-            <br>
-            <label for="realAnswer">Enter the real answer (from the above three): </label>
-            <input type="text" id="realAnswer" name="cusQF" placeholder="Enter the real answer" required>
-            <br>
-            <input type="submit" value="Submit!!" id="cusSubmit">
-        </form>
+            <form id="customQuestion">
+                <h3 id="customQPrompt">Think you can do better?</h3>
+                <h3 id="enterCusQHead">Enter your own question!</h3>
+                <label for="customQEntry">Question: </label>
+                <input type="text" id="customQEntry" name="cusQF" placeholder="Enter question here" required>
+                <br>
+                <label for="pAnswer1">Possible answer 1: </label>
+                <input type="text" id="pAnswer1" name="cusQF" placeholder="Possible answer here" required>
+                <br>
+                <label for="pAnswer2">Possible answer 2: </label>
+                <input type="text" id="pAnswer2" name="cusQF" placeholder="Possible answer here" required>
+                <br>
+                <label for="pAnswer3">Possible answer 3: </label>
+                <input type="text" id="pAnswer3" name="cusQF" placeholder="Possible answer here" required>
+                <br>
+                <label for="realAnswer">Enter the real answer (from the above three): </label>
+                <input type="text" id="realAnswer" name="cusQF" placeholder="Enter the real answer" required>
+                <br>
+                <input type="submit" value="Submit!!" id="cusSubmit">
+            </form>
+        </main>
         <script src="code.js"></script>
     </body>
 

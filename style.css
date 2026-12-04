@@ -6,7 +6,7 @@ body {
     min-height: 100vh;
     margin: 0;
     padding: 16px;
-    background-color: #f3efe8;
+    background: url("pictures/newfoundland forest.png") center / cover fixed no-repeat;
     text-align: center;
     font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
@@ -37,12 +37,56 @@ form {
     font-size: larger;
 }
 
+#gameForm {
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    line-height: 1.7;
+}
+
+#gameForm input[type="radio"] {
+    appearance: none;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.45em 0 0;
+    border: 2px solid #474794;
+    border-radius: 50%;
+    background-color: #fff;
+    vertical-align: -0.15em;
+    cursor: pointer;
+}
+
+#gameForm input[type="radio"]:checked {
+    background-color: #474794;
+    box-shadow: inset 0 0 0 3px #fff;
+}
+
+#gameForm input[type="radio"]:focus-visible {
+    outline: 3px solid #af0a0f;
+    outline-offset: 3px;
+}
+
+#gameForm label {
+    cursor: pointer;
+}
+
+.game-card {
+    width: min(100%, 800px);
+    margin: 16px auto;
+    padding: 24px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+#customQuestion {
+    margin-top: 24px;
+}
+
 #pic {
     display: block;
     width: min(300px, 100%);
     height: 150px;
     margin: 16px auto;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 #subButt {
@@ -80,6 +124,10 @@ button {
 @media (max-width: 480px) {
     body {
         padding: 10px;
+    }
+
+    .game-card {
+        padding: 16px;
     }
 
     h1 {
